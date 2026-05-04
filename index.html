@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Equator — The Bespoke RD Parameter Solver</title>
-    <meta name="description" content="Equator is a premium Recurring Deposit reverse-solver. Calculate Maturity, Monthly Deposit, Tenure, or Interest Rate instantly." />
+    <title>Equator — Map Your Maturity</title>
+    <meta name="description" content="Equator — Map Your Maturity. A premium Recurring Deposit reverse-solver. Calculate Maturity, Monthly Deposit, Tenure, or Interest Rate instantly." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
             </span>
             Equator
           </h1>
-          <p class="header__subtitle">The Bespoke Parameter Solver</p>
+          <p class="header__subtitle">Map Your Maturity</p>
         </div>
       </header>
 
@@ -73,13 +73,14 @@
 
           <!-- Tenure -->
           <div class="field" id="field-tenure">
-            <label class="field__label" for="input-tenure">Tenure</label>
-            <div class="field__slider-wrap">
-              <input type="range" id="input-tenure" class="field__slider" min="1" max="360" value="12" />
-              <div class="field__slider-info">
-                <span id="tenure-value" class="field__slider-val">12</span>
-                <span class="field__slider-unit">months</span>
+            <label class="field__label" for="input-tenure-number">Tenure</label>
+            <div class="field__combo-wrap">
+              <div class="field__input-wrap field__input-wrap--short">
+                <input type="number" id="input-tenure-number" class="field__input field__input--short" min="1" max="360" step="1" value="12" />
+                <span class="field__suffix">months</span>
               </div>
+              <input type="range" id="input-tenure" class="field__slider" min="1" max="360" value="12" />
+            </div>
             </div>
           </div>
 

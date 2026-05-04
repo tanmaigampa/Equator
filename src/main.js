@@ -21,12 +21,12 @@ const els = {
   fieldTenure:    $('field-tenure'),
   fieldRate:      $('field-rate'),
   fieldMaturity:  $('field-maturity'),
-  inputDeposit:   $('input-deposit'),
-  inputTenure:    $('input-tenure'),
-  inputRate:      $('input-rate'),
-  inputMaturity:  $('input-maturity'),
-  tenureValue:    $('tenure-value'),
-  rateValue:      $('rate-value'),
+  inputDeposit:      $('input-deposit'),
+  inputTenure:       $('input-tenure'),
+  inputTenureNumber: $('input-tenure-number'),
+  inputRate:         $('input-rate'),
+  inputMaturity:     $('input-maturity'),
+  rateValue:         $('rate-value'),
   resultLabel:    $('result-label'),
   resultValue:    $('result-value'),
   principalValue: $('principal-value'),
@@ -117,9 +117,19 @@ function bindEvents() {
   els.inputDeposit.addEventListener('input', () => { clampInput(els.inputDeposit, 0); calculate(); });
   els.inputMaturity.addEventListener('input', () => { clampInput(els.inputMaturity, 0); calculate(); });
 
-  // Sliders
+  // Tenure: slider → number sync
   els.inputTenure.addEventListener('input', () => {
-    els.tenureValue.textContent = els.inputTenure.value;
+    els.inputTenureNumber.value = els.inputTenure.value;
+    updateSliderFill(els.inputTenure);
+    calculate();
+  });
+
+  // Tenure: number → slider sync
+  els.inputTenureNumber.addEventListener('input', () => {
+    let v = parseInt(els.inputTenureNumber.value);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 360) v = 360;
+    els.inputTenure.value = v;
     updateSliderFill(els.inputTenure);
     calculate();
   });
